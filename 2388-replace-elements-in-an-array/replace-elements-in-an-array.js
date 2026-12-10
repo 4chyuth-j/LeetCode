@@ -10,15 +10,15 @@ var arrayChange = function(nums, operations) {
         map.set(nums[i],i);
     }
 
-    for(let op of operations){
-        let ind = map.get(op[0]);
-        map.delete(op[0]);
-        map.set(op[1],ind);
+    for(let [oldVal, newVal] of operations){
+        let ind = map.get(oldVal);
+
+        nums[ind] = newVal;
+
+        map.delete(oldVal);
+        map.set(newVal,ind);
     }
 
-    for(let [num,ind] of map){
-        nums[ind] = num;
-    }
 
     return nums;
 
