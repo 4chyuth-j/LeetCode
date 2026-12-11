@@ -4,15 +4,11 @@
  */
 var findMirrorException = function(nums) {
     let set = new Set(nums);
-    let seen = new Set();
     for(let num of nums){
-        if(seen.has(num)) continue;
 
         let rev = getReverse(num);
 
         if(!set.has(rev)) return num;
-
-        seen.add(num);
     }
 
     return -1;
