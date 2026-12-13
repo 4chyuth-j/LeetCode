@@ -15,8 +15,6 @@ var replaceDigits = function(s) {
 };
 
 function shift(c,x){
-    let code = c.charCodeAt(0);
-    let offset = code-97;
-    let newOffset = (offset+x)%26;
-    return String.fromCharCode(97+newOffset);
+    let code = c.charCodeAt(0)+x;
+    return String.fromCharCode(code);
 }
