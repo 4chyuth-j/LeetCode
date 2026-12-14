@@ -2,14 +2,20 @@
  * @param {number[]} nums
  * @return {number}
  */
-var minDeletions = function(nums) {
-    const res = [];
-    res.push(nums[0]);
+var minDeletions = function (nums) {
+    let lastElem = nums[0];
+    let count = 0;
 
-    for(let num of nums){
-        let n = res.length;
-        if(res[n-1]!==num) res.push(num);
+    for (let i=1; i<nums.length; i++) {
+        let num = nums[i];
+        
+        if (lastElem !== num) {
+            lastElem = num;
+        } else {
+            count++;
+        }
+
     }
 
-    return nums.length-res.length;
+    return count;
 };
