@@ -3,27 +3,24 @@
  * @return {number}
  */
 var countDominantElements = function(nums) {
-    if(nums.length==1) return 1;
     let count = 0;
     const n = nums.length;
 
     for(let i=0; i<n; i++){
-        let elemCount = 0;
+        let neighbours = 0;
         let sum = 0;
         if(i>0){
             sum+=nums[i-1];
-            elemCount++;
+            neighbours++;
         }
 
         if(i<n-1){
             sum+=nums[i+1];
-            elemCount++;
+            neighbours++;
         }
 
-        const avg = sum/elemCount;
-
-        if(nums[i]>=avg) count++;
+        if(nums[i]>=sum/neighbours) count++;
     }
 
-    return count;
+    return count==0? 1: count;
 };
