@@ -10,20 +10,20 @@ var minDeletion = function(s, k) {
         freq[c.charCodeAt(0)-97]++;
     }
 
-    let res = [];
+    const distChar = [];
+
     for(let count of freq){
-        if(count>0) res.push(count);
+        if(count>0) distChar.push(count);
     }
 
-    let extraChar = res.length-k;
-
-    if(extraChar==0) return 0;
-
-    res.sort((a,b)=>a-b);
+    let extraCount = distChar.length-k;
 
     let count = 0;
-    for(let i=0; i<extraChar; i++){
-        count+=res[i];
+
+    distChar.sort((a,b)=>a-b);
+
+    for(let i=0; i<extraCount; i++){
+        count+=distChar[i];
     }
 
     return count;
