@@ -3,20 +3,7 @@
  * @return {boolean}
  */
 var isFascinating = function(n) {
-    let num;
-    const set = new Set();
-    let i = 3;
-    while(i>0){
-        num = i*n;
-        if(num>999) return false;
-        while(num>0){
-            let dig = num%10;
-            if(dig===0) return false;
-            set.add(dig);
-            num = Math.floor(num/10);
-        }
-        i--;
-    }
+    let str = `${n}${2*n}${3*n}`;
 
-    return set.size===9
+    return str.length===9 && !str.includes(0) && new Set(str).size===9;
 };
