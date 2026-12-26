@@ -3,22 +3,14 @@
  * @return {number[]}
  */
 var toggleLightBulbs = function(bulbs) {
-    let set = {};
+    let set = new Set();
     for(let num of bulbs){
-        if(!set[num]){
-            set[num] = 1;
+        if(set.has(num)){
+            set.delete(num);
         } else {
-            set[num]++;
+            set.add(num);
         }
     }
 
-    let res = [];
-
-    for(let key of Object.keys(set)){
-        if(set[key]%2==1){
-            res.push(Number(key));
-        }
-    }
-
-    return res;
+    return [...set].sort((a,b)=>a-b);
 };
