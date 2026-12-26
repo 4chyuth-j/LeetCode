@@ -3,14 +3,16 @@
  * @return {number[]}
  */
 var toggleLightBulbs = function(bulbs) {
-    let set = new Set();
-    for(let num of bulbs){
-        if(set.has(num)){
-            set.delete(num);
-        } else {
-            set.add(num);
-        }
+    const toggled = new Array(101).fill(false);
+
+    for(let bulb of bulbs){
+        toggled[bulb]= !toggled[bulb];
+    }
+    let result = [];
+    
+    for(let i=0; i<toggled.length; i++){
+        if(toggled[i]) result.push(i);
     }
 
-    return [...set].sort((a,b)=>a-b);
+    return result;
 };
